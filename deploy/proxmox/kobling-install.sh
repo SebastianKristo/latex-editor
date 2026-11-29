@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kobling – installasjon og oppdatering inne i en Debian/Ubuntu-container (kjøres som root).
+# Skjold Skriv (tidligere Kobling) – installasjon og oppdatering inne i en Debian/Ubuntu-container (kjøres som root).
 # Brukes av kobling.sh på Proxmox-verten, og installeres som «kobling-update» i containeren.
 #
 # Valgfrie miljøvariabler:
@@ -66,7 +66,7 @@ fi
 ok "Node.js $(node -v)"
 
 # ---------- kildekode ----------
-step "Henter Kobling"
+step "Henter Skjold Skriv"
 mkdir -p "$APP"
 if [ -n "${KOBLING_SRC:-}" ]; then
   rm -rf "$APP/src"; mkdir -p "$APP/src"
@@ -114,7 +114,7 @@ chown kobling:kobling "$DATA" "$DATA/update"; chmod 750 "$DATA"
 if [ "$UPDATE" -eq 0 ]; then
   step "Skriver $ENVF"
   {
-    echo "# Kobling – miljøvariabler (se deploy/.env.example). Endre og kjør: systemctl restart kobling"
+    echo "# Skjold Skriv – miljøvariabler (se deploy/.env.example). Endre og kjør: systemctl restart kobling"
     # Verdier med mellomrom (f.eks. BACKUP_CRON) siteres, så filen virker både for systemd og shell.
     grep -v '^#' "$APP/src/deploy/.env.example" | sed -E "s/^KOBLING_PORT=.*/KOBLING_PORT=$PORT/; s/^([A-Z_]+)=(.* .*)$/\1=\"\2\"/"
     echo "KOBLING_LISTEN_PORT=$PORT"
@@ -136,7 +136,7 @@ grep -q '^KOBLING_INSTALL=' "$ENVF" || echo "KOBLING_INSTALL=proxmox" >> "$ENVF"
 # ---------- tjeneste ----------
 cat > /etc/systemd/system/kobling.service <<EOF
 [Unit]
-Description=Kobling – LaTeX-editor for elektrorapporter
+Description=Skjold Skriv – LaTeX-editor for elektrorapporter
 After=network-online.target
 Wants=network-online.target
 
@@ -165,7 +165,7 @@ EOF
 # «Oppdater nå» i appen: tjenesten (bruker kobling) legger en forespørsel, systemd kjører kobling-update som root
 cat > /etc/systemd/system/kobling-update.path <<EOF
 [Unit]
-Description=Kobling – oppdatering bestilt fra appen
+Description=Skjold Skriv – oppdatering bestilt fra appen
 
 [Path]
 PathExists=$DATA/update/request.json
@@ -175,7 +175,7 @@ WantedBy=multi-user.target
 EOF
 cat > /etc/systemd/system/kobling-update.service <<EOF
 [Unit]
-Description=Kobling – oppdatering
+Description=Skjold Skriv – oppdatering
 
 [Service]
 Type=oneshot
@@ -200,6 +200,6 @@ else
   warn "systemd kjører ikke her; start som root: set -a; . $ENVF; set +a; cd $APP/app && setpriv --reuid kobling --regid kobling --init-groups node src/index.js"
 fi
 
-printf "\n${G}✓ Kobling er %s på http://%s:%s${N}\n" "$([ "$UPDATE" -eq 1 ] && echo oppdatert || echo installert)" "$(hostname -I 2>/dev/null | awk '{print $1}')" "$PORT"
+printf "\n${G}✓ Skjold Skriv er %s på http://%s:%s${N}\n" "$([ "$UPDATE" -eq 1 ] && echo oppdatert || echo installert)" "$(hostname -I 2>/dev/null | awk '{print $1}')" "$PORT"
 [ "$UPDATE" -eq 0 ] && echo "  Åpne adressen og opprett administratoren. Oppdater senere med: kobling-update"
 exit 0

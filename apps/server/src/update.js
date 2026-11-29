@@ -62,7 +62,7 @@ export function createUpdater({ cfg, db, sync, eff, saveSettings, backup, fetchI
 
   // Linjene fra kobling-update vises som stegene i appen
   const STEPS = [
-    [/Installerer systempakker|Henter Kobling/, to => 'Laster ned kobling-server:' + to + ' …', 40],
+    [/Installerer systempakker|Henter (Kobling|Skjold Skriv)/, to => 'Laster ned kobling-server:' + to + ' …', 40],
     [/Bygger/, to => 'Bygger kobling-server ' + to + ' …', 60],
     [/Starter tjenesten/, () => 'Stopper tjenesten (aktive økter lagres) …', 85]
   ];

@@ -22,16 +22,22 @@ export function transport(m) {
 
 const escH = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+export const APP_NAME = 'Skjold Skriv';
+
+// Skjold-merket som fem stolper fra en felles topp (HTML i stedet for SVG, fordi mange e-postprogrammer fjerner SVG).
+const MARK = [14, 21, 28, 21, 14].map((h, i) =>
+  `<span style="display:inline-block;vertical-align:top;width:5px;height:${h}px;border-radius:3px;background:${i === 2 ? '#d9a441' : '#0b0b0c'};margin-right:${i < 4 ? 3 : 0}px"></span>`).join('');
+
 function layout({ title, lines, button, url }) {
-  const text = [title, '', ...lines, '', button + ': ' + url, '', '– Kobling'].join('\n');
-  const html = `<!doctype html><html><body style="margin:0;background:#fbfaf8;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#1f1e1c">
+  const text = [title, '', ...lines, '', button + ': ' + url, '', '– ' + APP_NAME].join('\n');
+  const html = `<!doctype html><html><body style="margin:0;background:#f2f2ee;font-family:Sora,'Segoe UI',Helvetica,Arial,sans-serif;color:#0b0b0c">
 <div style="max-width:520px;margin:0 auto;padding:32px 24px">
-<div style="font-weight:700;font-size:18px;margin-bottom:24px">Kobling</div>
-<div style="background:#fff;border:1px solid #e2dfd9;border-radius:12px;padding:24px">
+<div style="margin-bottom:24px;line-height:28px;white-space:nowrap"><span style="display:inline-block;vertical-align:middle;height:28px;line-height:0">${MARK}</span><span style="display:inline-block;vertical-align:middle;margin-left:12px;font-weight:600;font-size:15px;letter-spacing:3.5px">SKJOLD</span><span style="display:inline-block;vertical-align:middle;margin-left:4px;font-weight:300;font-size:17px;color:#b8862a">Skriv</span></div>
+<div style="background:#fff;border:1px solid #e2e2dd;border-radius:12px;padding:24px">
 <div style="font-size:17px;font-weight:600;margin-bottom:12px">${escH(title)}</div>
-${lines.map(l => `<p style="font-size:14px;line-height:1.55;color:#3d3a36;margin:0 0 10px">${escH(l)}</p>`).join('')}
-<a href="${escH(url)}" style="display:inline-block;margin-top:12px;background:oklch(0.52 0.15 250);background-color:#2b62c4;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;font-size:14px">${escH(button)}</a>
-<p style="font-size:12px;color:#8d8982;margin:16px 0 0">${escH(url)}</p>
+${lines.map(l => `<p style="font-size:14px;line-height:1.55;color:#3a3a37;margin:0 0 10px">${escH(l)}</p>`).join('')}
+<a href="${escH(url)}" style="display:inline-block;margin-top:12px;background:#d9a441;background-color:#d9a441;color:#0b0b0c;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;font-size:14px">${escH(button)}</a>
+<p style="font-size:12px;color:#8b8b86;margin:16px 0 0">${escH(url)}</p>
 </div></div></body></html>`;
   return { text, html };
 }
@@ -72,5 +78,5 @@ export async function sendMail(db, m, kind, to, mail, attachments = [], meta = {
 }
 
 export function testMail(url) {
-  return { subject: 'Test fra Kobling', ...layout({ title: 'SMTP virker', lines: ['Denne e-posten bekrefter at Kobling kan sende invitasjoner og varsler.'], button: 'Åpne Kobling', url }) };
+  return { subject: 'Test fra ' + APP_NAME, ...layout({ title: 'SMTP virker', lines: [`Denne e-posten viser at ${APP_NAME} kan sende invitasjoner og varsler.`], button: 'Åpne ' + APP_NAME, url }) };
 }

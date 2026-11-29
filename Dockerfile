@@ -1,4 +1,5 @@
-# Kobling-server: Node 22 + TeX Live + smbclient. Bygges fra repo-roten.
+# Skjold Skriv-server (tidligere Kobling): Node 22 + TeX Live + smbclient. Bygges fra repo-roten.
+# Imaget heter fortsatt ghcr.io/sebastiankristo/kobling-server, så eksisterende installasjoner får oppdateringen.
 ARG RUNTIME=debian:trixie-slim
 FROM node:22-bookworm-slim AS build
 WORKDIR /src

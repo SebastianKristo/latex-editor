@@ -24,7 +24,7 @@ export function detectDevice() {
 }
 
 const DEF = { seg: 'write', sheet: null, kb: false, cam: null, side: true, q: '', palAll: false, selEdit: false, pz: 1, page: 1 };
-const ACC = 'oklch(0.55 0.17 255)';
+const ACC = 'var(--acc,#d9a441)';
 const keep = e => e.preventDefault();
 const PALETTE = [['R', 'R', 'Motstand'], ['C', 'C', 'Kondensator'], ['L', 'L', 'Spole'], ['D', 'D', 'Diode'], ['led', 'LED', 'LED'], ['V', 'V', 'DC-kilde'], ['sV', '∿', 'AC-kilde'], ['gnd', '⏚', 'Jord'], ['nand', '&', 'NAND'], ['opamp', '▷', 'Op-amp']];
 const STAMP = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}` };
@@ -154,7 +154,7 @@ function mobileVals(app, v, dev) {
     return {
       label: (on && A ? '✓ ' : '') + l,
       onClick: () => { if (k === 'pdf') blur(); app.mob({ seg: k, kb: k === 'pdf' ? false : m.kb }) },
-      bg: on ? (A ? 'oklch(0.9 0.05 255)' : '#fff') : 'transparent',
+      bg: on ? (A ? 'var(--acc-tint2,#f6e6bf)' : '#fff') : 'transparent',
       color: on ? (A ? '#13325e' : '#1f1e1c') : A ? '#49454f' : '#6b6862',
       fw: on ? 600 : 500,
       shadow: on && !A ? '0 1px 3px rgba(0,0,0,.12)' : 'none'
@@ -176,7 +176,7 @@ function mobileVals(app, v, dev) {
     ...(v.figFiles || []).map(f => ({ label: f.label, onClick: f.onClick })),
     ...(v.libFiles || []).map(f => ({ label: f.label, onClick: f.onClick })),
     ...((doc.bib || []).length ? [{ label: 'refs.bib', onClick: part('bib', 'bib') }] : [])
-  ].map(f => ({ ...f, bg: f.on ? '#138a36' : 'transparent', color: f.on ? '#fff' : '#3d3a36', fw: f.on ? 600 : 400 }));
+  ].map(f => ({ ...f, bg: f.on ? 'var(--acc,#d9a441)' : 'transparent', color: f.on ? 'var(--acc-on,#0b0b0c)' : '#3d3a36', fw: f.on ? 600 : 400 }));
   o.sideOutline = (v.outline || []).map(x => ({ label: x.label, onClick: x.onClick, pad: (x.pad + 2) + 'px', bg: x.fw === 600 ? '#f3f1ed' : 'transparent', fw: x.fw }));
 
   // Skriv / Kode / PDF

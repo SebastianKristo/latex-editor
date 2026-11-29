@@ -1,4 +1,4 @@
-// Kobler appen til Kobling-serveren: dokumenter og kommentarer via Yjs, deling, admin-innstillinger,
+// Kobler appen til Skjold Skriv-serveren: dokumenter og kommentarer via Yjs, deling, admin-innstillinger,
 // kompilering til ekte PDF (pdf.js) og SyncTeX. Prototypens lokale demo-logikk byttes ut her,
 // mens visningsmodellen (renderVals) og malen er de samme.
 import React from 'react';
@@ -188,7 +188,7 @@ export class ServerSession {
       // Etter en oppdatering av serveren lastes appen på nytt, så klienten passer til serveren
       if (st === 'online') api('GET', '/api/health').then(h => {
         if (!this.version) this.version = h.version;
-        else if (h.version && h.version !== this.version && !this.updTimer) { this.app.toast('Kobling er oppdatert til ' + h.version + '. Laster på nytt …'); setTimeout(() => location.reload(), 1800) }
+        else if (h.version && h.version !== this.version && !this.updTimer) { this.app.toast('Skjold Skriv er oppdatert til ' + h.version + '. Laster på nytt …'); setTimeout(() => location.reload(), 1800) }
       }).catch(() => {});
       // Nettstatus i topplinjen følger forbindelsen til serveren
       if (st === 'online' && this.app.state.net && !this.app.state.net.on) this.app.setNet({ on: true });
@@ -821,7 +821,7 @@ export class ServerSession {
       app.setState({ copied: true });
       setTimeout(() => app.setState({ copied: false }), 1600);
     };
-    if (v.mp && v.mp.to) v.mp.from = s.smtp && smtpFrom(s.smtp) ? smtpFrom(s.smtp) : 'Kobling';
+    if (v.mp && v.mp.to) v.mp.from = s.smtp && smtpFrom(s.smtp) ? smtpFrom(s.smtp) : 'Skjold Skriv';
 
     if (s.newProj) {
       const create = () => {

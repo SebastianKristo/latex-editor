@@ -1,9 +1,9 @@
 import { FIG_ENV, figKey, figWrap, figInner } from './figures.js';
 // Opprinnelig løftet fra prototypen (tools/extract-prototype.mjs). Ren logikk uten DOM.
 /* eslint-disable */
-const ACC = 'oklch(0.55 0.17 255)',
-  ACCL = 'var(--koklch095003250,oklch(0.95 0.03 250))',
-  ACCB = 'var(--koklch086006250,oklch(0.86 0.06 250))',
+const ACC = 'var(--acc,#d9a441)',
+  ACCL = 'var(--acc-tint,#fbf3e0)',
+  ACCB = 'var(--acc-line,#e8cf94)',
   HL = 'var(--koklch093004250,oklch(0.93 0.04 250))';
 const PFX = [
   { k: '', s: '', n: 'ingen', c: '' },
@@ -1436,7 +1436,7 @@ const DEF_SET = {
   maxPages: 5,
   engine: 'pdfLaTeX',
   auto: true,
-  server: 'https://kobling.app',
+  server: 'https://skriv.skjold.app',
   sync: true,
   histOthers: true,
   theme: 'system'
@@ -2118,7 +2118,7 @@ function figHtml(ctx, env, raw) {
     (err ? 'var(--kb3261e,#b3261e)' : 'inherit') +
     ';opacity:' +
     (err ? 1 : 0.55) +
-    ';border-radius:4px;padding:1.3em .6em;text-align:center;font-family:Geist Mono,monospace;font-size:.8em;break-inside:avoid' +
+    ';border-radius:4px;padding:1.3em .6em;text-align:center;font-family:IBM Plex Mono,monospace;font-size:.8em;break-inside:avoid' +
     (st === 'busy' ? ';animation:kobling-pulse 1.4s ease-in-out infinite' : '') +
     '">' +
     (err ? 'Figuren kunne ikke tegnes · se logg' : escH(env) + ' · tegnes av serveren etter kompilering') +
@@ -2277,7 +2277,7 @@ function texRender(src, ctx) {
     if (FIG_ENV.test(e) && ctx.fig && raw) return figHtml(ctx, env, raw);
     if (/^(tikzpicture|circuitikz|axis|scope)$/.test(e))
       return (
-        '<div style="margin:.4em auto;max-width:92%;border:1px dashed currentColor;opacity:.55;border-radius:4px;padding:1.3em .6em;text-align:center;font-family:Geist Mono,monospace;font-size:.8em;break-inside:avoid">' +
+        '<div style="margin:.4em auto;max-width:92%;border:1px dashed currentColor;opacity:.55;border-radius:4px;padding:1.3em .6em;text-align:center;font-family:IBM Plex Mono,monospace;font-size:.8em;break-inside:avoid">' +
         escH(env) +
         ' · tegnes av serveren etter kompilering</div>'
       );
@@ -2635,7 +2635,7 @@ function rawHtml(src, ctx) {
       word = { 2: 'to', 3: 'tre', 4: 'fire' }[n] || n;
     const line = '<span style="flex:1;border-top:1px dashed currentColor;opacity:.5"></span>';
     return (
-      '<div style="display:flex;align-items:center;gap:.7em;font-size:.78em;opacity:.65;font-family:Geist Mono,monospace;margin:.2em 0">' +
+      '<div style="display:flex;align-items:center;gap:.7em;font-size:.78em;opacity:.65;font-family:IBM Plex Mono,monospace;margin:.2em 0">' +
       line +
       (/^\\begin/.test(mc[0]) ? 'Start på ' + word + ' spalter' : 'Slutt på spalter') +
       line +

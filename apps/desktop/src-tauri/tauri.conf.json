@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Kobling",
+  "productName": "Skjold Skriv",
   "version": "0.3.1",
   "identifier": "no.kristo.kobling",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Kobling",
+        "title": "Skjold Skriv",
         "width": 1440,
         "height": 900,
         "minWidth": 1180,

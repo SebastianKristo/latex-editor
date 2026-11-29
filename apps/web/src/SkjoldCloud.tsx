@@ -17,7 +17,7 @@ type State = {
   link: { url: string; via: string };
 };
 
-const NAME_RE = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
+const NAME_RE = /^(?!.*--)[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/;
 const C = {
   ink: 'var(--k1f1e1c,#1f1e1c)', mute: 'var(--k6b6862,#6b6862)', faint: 'var(--k8d8982,#8d8982)', line: 'var(--ke2dfd9,#e2dfd9)',
   card: 'var(--kfff,#fff)', soft: 'var(--kf6f4f0,#f6f4f0)', ok: 'var(--k4d8a5a,#4d8a5a)', bad: 'var(--kb3261e,#b3261e)', warn: 'var(--kb26a1e,#b26a1e)'
@@ -109,7 +109,7 @@ export function SkjoldCloud({ toast, onChange }: { toast: (m: string) => void; o
   const cancel = () => run('cancel', () => api('DELETE', '/api/admin/cloud/pair'));
   const setRemote = (enabled: boolean) => {
     const n = name.trim().toLowerCase();
-    if (enabled && !NAME_RE.test(n)) return setErr('Navnet kan bare ha små bokstaver, tall og bindestrek (1–40 tegn).');
+    if (enabled && !NAME_RE.test(n)) return setErr('Navnet kan bare ha små bokstaver, tall og bindestrek (3–30 tegn, ikke to bindestreker etter hverandre).');
     run('remote', () => api('POST', '/api/admin/cloud/remote', enabled ? { enabled, name: n } : { enabled }), r => (r.remote.enabled ? 'Skjold-adressen er ' + r.remote.url.replace(/^https?:\/\//, '') : 'Fjerntilgang er slått av'))
       .then(() => onChange?.());
   };

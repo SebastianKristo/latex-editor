@@ -9,7 +9,7 @@ import { hostname, networkInterfaces } from 'node:os';
 export const CLOUD_URL = 'https://hjem.skjold-lab.com';
 export const KIND = 'skjold-skriv';
 // Navnet blir en del av adressen skriv-<navn>.skjold-lab.com
-export const NAME_RE = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
+export const NAME_RE = /^(?!.*--)[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/;
 
 const KEY = 'cloud';
 const trim = u => String(u || '').replace(/\/+$/, '');
@@ -221,7 +221,7 @@ export function createCloud({ db, getSetting, setSetting, cfg, fetchImpl = fetch
       const auth = c;
       if (enabled) {
         const n = String(name || c.remote?.hostname?.replace(/^skriv-/, '').split('.')[0] || '').trim().toLowerCase();
-        if (!NAME_RE.test(n)) return { ok: false, status: 400, error: 'Navnet kan bare ha små bokstaver, tall og bindestrek (1–40 tegn).' };
+        if (!NAME_RE.test(n)) return { ok: false, status: 400, error: 'Navnet kan bare ha små bokstaver, tall og bindestrek (3–30 tegn, ikke to bindestreker etter hverandre).' };
         const res = await call('PUT', '/api/cloud/servers/' + encodeURIComponent(c.serverId) + '/remote', { enabled: true, name: n }, auth);
         if (res.status !== 200) return { ok: false, status: res.status === 403 || res.status === 503 ? res.status : 502, error: errText(res, 'Skjold Cloud kunne ikke slå på fjerntilgang') };
         if (!res.data.enabled || !res.data.url) return { ok: false, status: 502, error: errText(res, 'Skjold Cloud slo ikke på fjerntilgang') };

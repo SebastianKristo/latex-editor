@@ -27,11 +27,11 @@ export function envVars(c) {
   ].map(([k, v]) => [k, String(v)]);
 }
 export function envFile(c) {
-  return ['# Kobling server – miljøvariabler', '# Generert av Kobling › Innstillinger', ...envVars(c).map(([k, v]) => k + '=' + v)].join('\n');
+  return ['# Skjold Skriv-server – miljøvariabler', '# Generert av Skjold Skriv › Innstillinger', ...envVars(c).map(([k, v]) => k + '=' + v)].join('\n');
 }
 export function composeYml(c) {
   const p = c.deploy;
-  return ['# Kobling server – start med: docker compose up -d', 'services:', '  kobling:', '    image: ' + IMAGE, '    container_name: kobling', '    restart: unless-stopped', '    ports:', '      - "' + p.port + ':8080"', ...(c.duck.tls ? ['      - "443:8443"'] : []), '    env_file: .env', '    volumes:', '      - ' + p.datadir + ':/data'].join('\n');
+  return ['# Skjold Skriv-server – start med: docker compose up -d', '# Tjenesten, containeren og imaget heter fortsatt «kobling», så eksisterende installasjoner oppdateres som før.', 'services:', '  kobling:', '    image: ' + IMAGE, '    container_name: kobling', '    restart: unless-stopped', '    ports:', '      - "' + p.port + ':8080"', ...(c.duck.tls ? ['      - "443:8443"'] : []), '    env_file: .env', '    volumes:', '      - ' + p.datadir + ':/data'].join('\n');
 }
 function pveVars(c) {
   const p = c.deploy;
@@ -42,8 +42,8 @@ export function pveScript(c) {
   const names = envVars(c).map(([k]) => k);
   return [
     '#!/usr/bin/env bash',
-    '# Kobling server – installasjon på Proxmox VE 8',
-    '# Oppretter en Debian 12-LXC, installerer Docker og starter Kobling.',
+    '# Skjold Skriv-server – installasjon på Proxmox VE 8',
+    '# Oppretter en Debian 12-LXC, installerer Docker og starter Skjold Skriv.',
     '# Kjør i Shell på Proxmox-noden:  bash install.sh',
     '# Verdiene under kan overstyres med miljøvariabler, f.eks.  CTID=130 bash install.sh',
     'set -euo pipefail', '',
@@ -90,10 +90,10 @@ export function pveScript(c) {
     'pct push "$CTID" "$TMP/.env" /opt/kobling/.env --perms 600',
     'pct push "$CTID" "$TMP/docker-compose.yml" /opt/kobling/docker-compose.yml',
     'rm -rf "$TMP"', '',
-    'step "Starter Kobling"',
+    'step "Starter Skjold Skriv"',
     'pct exec "$CTID" -- bash -c "cd /opt/kobling && docker compose pull -q && docker compose up -d"',
     'ADDR="$(pct exec "$CTID" -- hostname -I | awk \'{print $1}\')"',
-    'printf "\\n\\033[32m✓ Kobling kjører på http://%s:%s\\033[0m\\n" "$ADDR" "$KOBLING_PORT"',
+    'printf "\\n\\033[32m✓ Skjold Skriv kjører på http://%s:%s\\033[0m\\n" "$ADDR" "$KOBLING_PORT"',
     '[ -n "$KOBLING_PUBLIC_URL" ] && echo "  Offentlig adresse: $KOBLING_PUBLIC_URL (krever portvideresending i ruteren)"',
     'exit 0'
   ].join('\n');
@@ -110,7 +110,7 @@ export function unraidXml(c) {
     '<?xml version="1.0"?>', '<Container version="2">', '  <Name>kobling-server</Name>', '  <Repository>' + IMAGE + '</Repository>',
     '  <Registry>https://github.com/SebastianKristo/latex-editor/pkgs/container/kobling-server</Registry>', '  <Network>bridge</Network>', '  <MyIP/>', '  <Shell>sh</Shell>', '  <Privileged>false</Privileged>',
     '  <Support>https://github.com/SebastianKristo/latex-editor/issues</Support>', '  <Project>https://github.com/SebastianKristo/latex-editor</Project>',
-    '  <Overview>Kobling: LaTeX-editor for elektrorapporter med kretsskjema-editor, sanntidssamarbeid, DuckDNS og backup til SMB-share.</Overview>',
+    '  <Overview>Skjold Skriv (del av Skjold Lab, tidligere Kobling): LaTeX-editor for elektrorapporter med kretsskjema-editor, samarbeid i sanntid, DuckDNS og backup til SMB-share.</Overview>',
     '  <Category>Productivity: Tools:</Category>', '  <WebUI>http://[IP]:[PORT:8080]/</WebUI>', '  <Icon>' + RAW + '/unraid/icon.png</Icon>', '  <ExtraParams/>', '  <PostArgs/>',
     cfg('Web-port', '8080', p.port, 'Port for nettleser og Mac-app', { type: 'Port', mode: 'tcp', def: '8080', req: 1 }),
     cfg('HTTPS-port', '8443', '443', 'Brukes når Let’s Encrypt er på', { type: 'Port', mode: 'tcp', display: 'advanced' }),
@@ -125,7 +125,7 @@ export function unraidXml(c) {
     cfg('Backup aktiv', 'BACKUP_ENABLED', ev.BACKUP_ENABLED, 'true eller false', { def: 'false' }),
     cfg('SMB-server', 'BACKUP_SMB_HOST', ev.BACKUP_SMB_HOST, 'Vertsnavn eller IP, f.eks. 192.168.1.10', { def: '' }),
     cfg('SMB-share', 'BACKUP_SMB_SHARE', ev.BACKUP_SMB_SHARE, 'Navnet på sharen', { def: 'backup' }),
-    cfg('Mappe i share', 'BACKUP_SMB_PATH', ev.BACKUP_SMB_PATH, 'Undermappe for Kobling', { def: 'kobling' }),
+    cfg('Mappe i share', 'BACKUP_SMB_PATH', ev.BACKUP_SMB_PATH, 'Undermappe for Skjold Skriv', { def: 'kobling' }),
     cfg('SMB-bruker', 'BACKUP_SMB_USER', ev.BACKUP_SMB_USER, 'Bruker med skrivetilgang', { def: '' }),
     cfg('SMB-passord', 'BACKUP_SMB_PASS', ev.BACKUP_SMB_PASS, 'Passord for SMB-brukeren', { def: '', mask: 1 }),
     cfg('SMB-domene', 'BACKUP_SMB_DOMAIN', ev.BACKUP_SMB_DOMAIN, 'Domene eller arbeidsgruppe', { def: 'WORKGROUP', display: 'advanced' }),
@@ -138,7 +138,7 @@ export function unraidXml(c) {
     cfg('SMTP-sikkerhet', 'SMTP_SECURITY', ev.SMTP_SECURITY, 'starttls, ssl eller none', { def: 'starttls', display: 'advanced' }),
     cfg('SMTP-bruker', 'SMTP_USER', ev.SMTP_USER, 'Brukernavn hos e-postleverandøren', { def: '' }),
     cfg('SMTP-passord', 'SMTP_PASS', ev.SMTP_PASS, 'App-passord anbefales', { def: '', mask: 1 }),
-    cfg('Avsender', 'SMTP_FROM', ev.SMTP_FROM, 'F.eks. Kobling <kobling@mitt-navn.duckdns.org>', { def: '' }),
+    cfg('Avsender', 'SMTP_FROM', ev.SMTP_FROM, 'F.eks. Skjold Skriv <skriv@mitt-navn.duckdns.org>', { def: '' }),
     cfg('Varsle om kommentarer', 'NOTIFY_COMMENTS', ev.NOTIFY_COMMENTS, 'Send e-post ved nye kommentarer', { def: 'true', display: 'advanced' }),
     '</Container>'
   ].join('\n');

@@ -1,4 +1,5 @@
-# Kobling server – start med: docker compose up -d
+# Skjold Skriv-server – start med: docker compose up -d
+# Tjenesten, containeren og imaget heter fortsatt «kobling», så eksisterende installasjoner oppdateres som før.
 services:
   kobling:
     image: ghcr.io/sebastiankristo/kobling-server:latest

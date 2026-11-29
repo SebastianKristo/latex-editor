@@ -12,5 +12,5 @@ pub fn run() {
     });
     builder
         .run(tauri::generate_context!())
-        .expect("kunne ikke starte Kobling");
+        .expect("kunne ikke starte Skjold Skriv");
 }

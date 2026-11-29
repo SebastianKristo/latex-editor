@@ -1,4 +1,4 @@
-// Kobling: appen kan åpnes uten nett. Sider hentes fra nettet først (ny versjon etter oppdatering),
+// Skjold Skriv: appen kan åpnes uten nett. Sider hentes fra nettet først (ny versjon etter oppdatering),
 // med lagret kopi som reserve; byggede filer (/assets/…, navn med hash) lagres første gang.
 // API og synkronisering går alltid direkte til serveren.
 const CACHE = 'kobling-app';

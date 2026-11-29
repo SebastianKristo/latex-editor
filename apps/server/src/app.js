@@ -215,7 +215,7 @@ export async function buildApp(cfg, { compile = compileTex, figures = renderFigu
   app.get('/i/:code', async (req, reply) => {
     const inv = db.prepare('SELECT * FROM invites WHERE code = ?').get(req.params.code);
     if (!inv || inv.expires < Date.now()) return reply.code(410).type('text/html; charset=utf-8')
-      .send('<!doctype html><meta charset="utf-8"><body style="font-family:sans-serif;background:#fbfaf8;color:#1f1e1c;padding:48px"><b>Kobling</b><p>Invitasjonen er utløpt eller finnes ikke. Be om en ny lenke.</p>');
+      .send('<!doctype html><meta charset="utf-8"><title>Skjold Skriv</title><body style="font-family:Sora,sans-serif;background:#0b0b0c;color:#f2f2ee;padding:48px"><b style="letter-spacing:3.5px">SKJOLD</b> <span style="font-weight:300;color:#f0c46a">Skriv</span><p>Invitasjonen er utløpt eller finnes ikke. Be om en ny lenke.</p>');
     let u = db.prepare('SELECT * FROM users WHERE email = ?').get(inv.email);
     if (!u) u = createUser(db, { email: inv.email, name: inv.email.split('@')[0] });
     if (!db.prepare('SELECT 1 FROM documents WHERE id = ? AND owner = ?').get(inv.doc_id, u.id))
@@ -345,7 +345,7 @@ export async function buildApp(cfg, { compile = compileTex, figures = renderFigu
   app.post('/api/admin/backups/upload', { preHandler: admin }, async (req, reply) => {
     const { name = 'backup.json', b64 } = req.body || {};
     const dump = typeof b64 === 'string' ? await readBackupBuffer(Buffer.from(b64, 'base64'), String(name)) : null;
-    if (!dump || !Array.isArray(dump.documents)) return reply.code(400).send({ error: 'Filen er ikke en gyldig Kobling-backup' });
+    if (!dump || !Array.isArray(dump.documents)) return reply.code(400).send({ error: 'Filen er ikke en gyldig backup fra Skjold Skriv' });
     const id = 'fil-' + randomBytes(6).toString('hex');
     uploads.set(id, { dump, name: String(name).slice(0, 120) });
     if (uploads.size > 4) uploads.delete(uploads.keys().next().value);

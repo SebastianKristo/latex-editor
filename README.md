@@ -1,8 +1,17 @@
-# Kobling
+# Skjold Skriv
+
+*Del av Skjold Lab-familien. Het tidligere Kobling.*
 
 LaTeX-editor for tekniske rapporter i elektrofag (ELI1300-malen): visuell blokkeditor med ekte PDF ved siden av, kretsskjema-editor som skriver CircuiTikZ, enhetsvelger for `\qty{}{}`, sanntidssamarbeid, kommentarer, versjonshistorikk, deling på e-post og en selvhostet server med DuckDNS, HTTPS og backup til SMB.
 
 Designgrunnlaget ligger i `design_handoff_kobling/`. Fasiten er `prototype/Kobling App v2.dc.html` (design 1a), og der ligger også malen og deploy-filene.
+
+## Skjold-profilen
+
+- **Navn:** appen heter Skjold Skriv overalt der brukerne ser det: tittel, innlogging, e-post, PWA, desktop- og mobilappen og deploy-filene.
+- **Logo:** Skjold-merket er fem avrundede stolper som henger fra en felles topp, den midterste i gull (`#d9a441`). Ordmerket er «SKJOLD» (Sora 600, sperret) og «Skriv» (Sora 300, gull). Merket ligger i `apps/web/public/skjold-merke.svg` og `skjold-skriv-logo.svg`, og som React-komponent i `apps/web/src/Brand.tsx`. App-ikonene lages med `node tools/make-icons.mjs` (krever `sharp`).
+- **Farger og fonter:** aksenten er Skjold-gull (`--acc` i `apps/web/src/theme.css`), og tekst på gull er `#0b0b0c`. Mørkt tema: bakgrunn `#0b0b0c`, kort `#141415`, linjer `#242426`, tekst `#f2f2ee`, dempet `#8b8b86`. Fontene er Sora og IBM Plex Mono, bundlet lokalt med `@fontsource`. Papiret og PDF-en er som før (STIX Two Text).
+- **Uendret, så oppdateringer virker:** app-ID-ene (`no.kristo.kobling`, `app.kobling.mobile`), pakkenavnene (`@kobling/*`), databasen (`kobling.db`), miljøvariablene (`KOBLING_*`), Docker-imaget `ghcr.io/sebastiankristo/kobling-server`, container- og tjenestenavn, Proxmox-taggen `kobling`, `kobling-update`, stiene `/etc/kobling` og `/var/lib/kobling`, backupnavnene `kobling-*.tar.zst`, og nøklene i nettleserlagringen.
 
 ## Struktur
 
@@ -99,7 +108,7 @@ Første gang serveren startes uten brukere viser klienten «Opprett administrato
 
 ## Installer på Proxmox VE (helper-skript)
 
-Helper-skriptet lager en Debian 13-LXC på Proxmox VE 8 eller 9 og installerer Kobling rett i den, uten Docker. Det tar med TeX Live, Node.js 22 og en systemd-tjeneste.
+Helper-skriptet lager en Debian 13-LXC på Proxmox VE 8 eller 9 og installerer Skjold Skriv rett i den, uten Docker. Det tar med TeX Live, Node.js 22 og en systemd-tjeneste.
 
 ### Installere
 
@@ -125,7 +134,7 @@ Innstillinger, brukere og dokumenter beholdes ved oppdatering. Den nye versjonen
 
 - **Med helper-skriptet (fra Proxmox):**
   1. Kjør den samme kommandoen som ved installasjon.
-  2. Velg **Oppdater Kobling i CT …**.
+  2. Velg **Oppdater Skjold Skriv i CT …**.
   3. Velg container hvis du har flere.
   4. Skriv `main` for siste versjon, eller en tagg som `v0.3.0`.
 - **Med helper-skriptet, uten spørsmål:**
@@ -136,7 +145,7 @@ Innstillinger, brukere og dokumenter beholdes ved oppdatering. Den nye versjonen
   ```
 
   `KOBLING_UPDATE=1` velger containeren automatisk når det bare finnes én med taggen `kobling`. En stoppet container startes først.
-- **Direkte i containeren:** `pct exec <CTID> -- kobling-update`, eventuelt med versjon: `pct exec <CTID> -- env KOBLING_BRANCH=v0.3.0 kobling-update`. Er Kobling installert før 27. oktober 2026, kjør `pct exec <CTID> -- /usr/local/sbin/kobling-update` den første gangen.
+- **Direkte i containeren:** `pct exec <CTID> -- kobling-update`, eventuelt med versjon: `pct exec <CTID> -- env KOBLING_BRANCH=v0.3.0 kobling-update`. Er Skjold Skriv installert før 27. oktober 2026, kjør `pct exec <CTID> -- /usr/local/sbin/kobling-update` den første gangen.
 - **Fra appen:** Innstillinger › Oppdatering › «Se etter oppdateringer» › «Oppdater nå» (bare administrator). Appen bestiller oppdateringen, og systemd kjører `kobling-update` for den valgte releasen.
 
 ### Drift

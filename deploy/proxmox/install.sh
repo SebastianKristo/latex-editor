@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Kobling server – installasjon på Proxmox VE 8
-# Oppretter en Debian 12-LXC, installerer Docker og starter Kobling.
+# Skjold Skriv-server – installasjon på Proxmox VE 8
+# Oppretter en Debian 12-LXC, installerer Docker og starter Skjold Skriv.
 # Kjør i Shell på Proxmox-noden:  bash install.sh
 # Verdiene under kan overstyres med miljøvariabler, f.eks.  CTID=130 bash install.sh
 set -euo pipefail
@@ -125,9 +125,9 @@ pct push "$CTID" "$TMP/.env" /opt/kobling/.env --perms 600
 pct push "$CTID" "$TMP/docker-compose.yml" /opt/kobling/docker-compose.yml
 rm -rf "$TMP"
 
-step "Starter Kobling"
+step "Starter Skjold Skriv"
 pct exec "$CTID" -- bash -c "cd /opt/kobling && docker compose pull -q && docker compose up -d"
 ADDR="$(pct exec "$CTID" -- hostname -I | awk '{print $1}')"
-printf "\n\033[32m✓ Kobling kjører på http://%s:%s\033[0m\n" "$ADDR" "$KOBLING_PORT"
+printf "\n\033[32m✓ Skjold Skriv kjører på http://%s:%s\033[0m\n" "$ADDR" "$KOBLING_PORT"
 [ -n "$KOBLING_PUBLIC_URL" ] && echo "  Offentlig adresse: $KOBLING_PUBLIC_URL (krever portvideresending i ruteren)"
 exit 0

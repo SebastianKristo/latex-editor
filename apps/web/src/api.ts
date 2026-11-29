@@ -1,4 +1,4 @@
-// Kall mot Kobling-serveren. På web er serveren samme opprinnelse; i desktop- og mobilappen
+// Kall mot Skjold Skriv-serveren (tidligere Kobling). På web er serveren samme opprinnelse; i desktop- og mobilappen
 // lagres serveradressen lokalt og økten sendes som Bearer-token.
 const LS_SERVER = 'kobling-server', LS_TOKEN = 'kobling-token';
 
@@ -40,8 +40,8 @@ export async function api<T = any>(method: string, path: string, body?: any, opt
   const ct = res.headers.get('content-type') || '';
   const data = ct.includes('json') ? await res.json() : await res.text();
   if (!res.ok) throw new ApiError((data && data.error) || 'Noe gikk galt (' + res.status + ').', res.status, data);
-  // Alle API-svar er JSON; HTML betyr at adressen ikke er en Kobling-server.
-  if (!ct.includes('json')) throw new ApiError('Adressen svarer, men er ikke en Kobling-server.', res.status, null);
+  // Alle API-svar er JSON; HTML betyr at adressen ikke er en Skjold Skriv-server.
+  if (!ct.includes('json')) throw new ApiError('Adressen svarer, men er ikke en Skjold Skriv-server.', res.status, null);
   return data as T;
 }
 

@@ -9,7 +9,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/SebastianKristo/latex-editor/issues</Support>
   <Project>https://github.com/SebastianKristo/latex-editor</Project>
-  <Overview>Kobling: LaTeX-editor for elektrorapporter med kretsskjema-editor, sanntidssamarbeid, DuckDNS og backup til SMB-share.</Overview>
+  <Overview>Skjold Skriv (del av Skjold Lab, tidligere Kobling): LaTeX-editor for elektrorapporter med kretsskjema-editor, samarbeid i sanntid, DuckDNS og backup til SMB-share.</Overview>
   <Category>Productivity: Tools:</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <Icon>https://raw.githubusercontent.com/SebastianKristo/latex-editor/main/deploy/unraid/icon.png</Icon>
@@ -28,7 +28,7 @@
   <Config Name="Backup aktiv" Target="BACKUP_ENABLED" Default="false" Mode="" Description="true eller false" Type="Variable" Display="always" Required="false" Mask="false">false</Config>
   <Config Name="SMB-server" Target="BACKUP_SMB_HOST" Default="" Mode="" Description="Vertsnavn eller IP, f.eks. 192.168.1.10" Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="SMB-share" Target="BACKUP_SMB_SHARE" Default="backup" Mode="" Description="Navnet på sharen" Type="Variable" Display="always" Required="false" Mask="false">backup</Config>
-  <Config Name="Mappe i share" Target="BACKUP_SMB_PATH" Default="kobling" Mode="" Description="Undermappe for Kobling" Type="Variable" Display="always" Required="false" Mask="false">kobling</Config>
+  <Config Name="Mappe i share" Target="BACKUP_SMB_PATH" Default="kobling" Mode="" Description="Undermappe for Skjold Skriv" Type="Variable" Display="always" Required="false" Mask="false">kobling</Config>
   <Config Name="SMB-bruker" Target="BACKUP_SMB_USER" Default="" Mode="" Description="Bruker med skrivetilgang" Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="SMB-passord" Target="BACKUP_SMB_PASS" Default="" Mode="" Description="Passord for SMB-brukeren" Type="Variable" Display="always" Required="false" Mask="true"></Config>
   <Config Name="SMB-domene" Target="BACKUP_SMB_DOMAIN" Default="WORKGROUP" Mode="" Description="Domene eller arbeidsgruppe" Type="Variable" Display="advanced" Required="false" Mask="false">WORKGROUP</Config>
@@ -41,6 +41,6 @@
   <Config Name="SMTP-sikkerhet" Target="SMTP_SECURITY" Default="starttls" Mode="" Description="starttls, ssl eller none" Type="Variable" Display="advanced" Required="false" Mask="false">starttls</Config>
   <Config Name="SMTP-bruker" Target="SMTP_USER" Default="" Mode="" Description="Brukernavn hos e-postleverandøren" Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="SMTP-passord" Target="SMTP_PASS" Default="" Mode="" Description="App-passord anbefales" Type="Variable" Display="always" Required="false" Mask="true"></Config>
-  <Config Name="Avsender" Target="SMTP_FROM" Default="" Mode="" Description="F.eks. Kobling &lt;kobling@mitt-navn.duckdns.org&gt;" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Avsender" Target="SMTP_FROM" Default="" Mode="" Description="F.eks. Skjold Skriv &lt;skriv@mitt-navn.duckdns.org&gt;" Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Varsle om kommentarer" Target="NOTIFY_COMMENTS" Default="true" Mode="" Description="Send e-post ved nye kommentarer" Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
 </Container>

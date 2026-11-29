@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Kobling – Proxmox VE helper-skript
-# Oppretter en Debian 13-LXC og installerer Kobling direkte (uten Docker): TeX Live, Node.js 22 og systemd-tjeneste.
+# Skjold Skriv (tidligere Kobling) – Proxmox VE helper-skript
+# Filnavn, tagg, tjeneste og stier heter fortsatt «kobling», så eksisterende installasjoner kan oppdateres.
+# Oppretter en Debian 13-LXC og installerer Skjold Skriv direkte (uten Docker): TeX Live, Node.js 22 og systemd-tjeneste.
 #
 # Kjør i Shell på Proxmox-noden:
 #   bash -c "$(curl -fsSL https://raw.githubusercontent.com/SebastianKristo/latex-editor/main/deploy/proxmox/kobling.sh)"
@@ -14,7 +15,7 @@
 set -euo pipefail
 
 RAW="${KOBLING_RAW:-https://raw.githubusercontent.com/SebastianKristo/latex-editor/${KOBLING_BRANCH:-main}/deploy/proxmox}"
-APP="Kobling"
+APP="Skjold Skriv"
 
 B="\033[1m" G="\033[32m" R="\033[31m" Y="\033[33m" D="\033[2m" N="\033[0m"
 header() {
@@ -50,8 +51,8 @@ update_ct() {
   local id="$1" ref="${KOBLING_BRANCH:-main}"
   pct status "$id" >/dev/null 2>&1 || fail "CT $id finnes ikke."
   if ! pct status "$id" | grep -q running; then pct start "$id"; sleep 3; fi
-  pct exec "$id" -- test -x /usr/local/sbin/kobling-update || fail "CT $id har ikke kobling-update. Er Kobling installert med dette skriptet?"
-  step "Oppdaterer Kobling i CT $id til $ref (et par minutter)"
+  pct exec "$id" -- test -x /usr/local/sbin/kobling-update || fail "CT $id har ikke kobling-update. Er Skjold Skriv (eller Kobling) installert med dette skriptet?"
+  step "Oppdaterer Skjold Skriv i CT $id til $ref (et par minutter)"
   pct exec "$id" -- env KOBLING_BRANCH="$ref" /usr/local/sbin/kobling-update
   printf "\n${G}${B}✓ CT %s er oppdatert.${N} Innstillinger og dokumenter er beholdt.\n" "$id"
   exit 0
@@ -59,7 +60,7 @@ update_ct() {
 if [ -n "${KOBLING_UPDATE:-}" ]; then
   if [ "$KOBLING_UPDATE" = "1" ]; then
     mapfile -t CTS < <(kobling_cts)
-    [ "${#CTS[@]}" -eq 1 ] || fail "fant ${#CTS[@]} Kobling-containere; oppgi CT-ID, f.eks. KOBLING_UPDATE=130."
+    [ "${#CTS[@]}" -eq 1 ] || fail "fant ${#CTS[@]} Skjold Skriv-containere; oppgi CT-ID, f.eks. KOBLING_UPDATE=130."
     update_ct "${CTS[0]}"
   fi
   update_ct "$KOBLING_UPDATE"
@@ -83,26 +84,26 @@ KOBLING_ADMIN_EMAIL="${KOBLING_ADMIN_EMAIL:-}"
 KOBLING_ADMIN_PASSWORD="${KOBLING_ADMIN_PASSWORD:-}"
 
 # ---------- spørsmål ----------
-ask() { whiptail --backtitle "Kobling · Proxmox VE helper" --title "$1" --inputbox "$2" 10 64 "$3" 3>&1 1>&2 2>&3; }
+ask() { whiptail --backtitle "Skjold Skriv · Proxmox VE helper" --title "$1" --inputbox "$2" 10 64 "$3" 3>&1 1>&2 2>&3; }
 pick_storage() {
   local content="$1" cur="$2" items=()
   while read -r name type _ _ _ avail _; do items+=("$name" "$type, $((avail / 1024 / 1024)) GB ledig"); done < <(pvesm status -content "$content" 2>/dev/null | awk 'NR>1 && $3=="active"')
   [ "${#items[@]}" -gt 2 ] || { echo "$cur"; return; }
-  whiptail --backtitle "Kobling · Proxmox VE helper" --title "Lagring" --default-item "$cur" --menu "Velg lagring for ${3}:" 16 64 6 "${items[@]}" 3>&1 1>&2 2>&3
+  whiptail --backtitle "Skjold Skriv · Proxmox VE helper" --title "Lagring" --default-item "$cur" --menu "Velg lagring for ${3}:" 16 64 6 "${items[@]}" 3>&1 1>&2 2>&3
 }
 
 if [ -z "${KOBLING_DEFAULTS:-}" ] && [ -t 0 ] && command -v whiptail >/dev/null; then
   mapfile -t CTS < <(kobling_cts)
-  UPD=(); [ "${#CTS[@]}" -gt 0 ] && UPD=(oppdater "Oppdater Kobling i CT ${CTS[*]}")
-  MODE=$(whiptail --backtitle "Kobling · Proxmox VE helper" --title "$APP" --menu \
-    "Oppretter en Debian 13-container med Kobling, TeX Live og Node.js.\n\nStandard: CT $CTID, $CORES kjerner, $RAM MB RAM, $DISK GB disk, DHCP på $BRIDGE." 17 70 4 \
+  UPD=(); [ "${#CTS[@]}" -gt 0 ] && UPD=(oppdater "Oppdater Skjold Skriv i CT ${CTS[*]}")
+  MODE=$(whiptail --backtitle "Skjold Skriv · Proxmox VE helper" --title "$APP" --menu \
+    "Oppretter en Debian 13-container med Skjold Skriv, TeX Live og Node.js.\n\nStandard: CT $CTID, $CORES kjerner, $RAM MB RAM, $DISK GB disk, DHCP på $BRIDGE." 17 70 4 \
     "${UPD[@]}" standard "Ny container, standardinnstillinger" avansert "Ny container, velg selv" avbryt "Avbryt" 3>&1 1>&2 2>&3) || exit 0
   [ "$MODE" = "avbryt" ] && exit 0
   if [ "$MODE" = "oppdater" ]; then
     UCT="${CTS[0]}"
     if [ "${#CTS[@]}" -gt 1 ]; then
       ITEMS=(); for id in "${CTS[@]}"; do ITEMS+=("$id" "$(pct config "$id" | awk '/^hostname:/ {print $2}')"); done
-      UCT=$(whiptail --backtitle "Kobling · Proxmox VE helper" --title "Oppdater" --menu "Hvilken container?" 15 60 6 "${ITEMS[@]}" 3>&1 1>&2 2>&3) || exit 0
+      UCT=$(whiptail --backtitle "Skjold Skriv · Proxmox VE helper" --title "Oppdater" --menu "Hvilken container?" 15 60 6 "${ITEMS[@]}" 3>&1 1>&2 2>&3) || exit 0
     fi
     KOBLING_BRANCH=$(ask "Versjon" "main for siste versjon, eller en tagg som v0.3.0" "${KOBLING_BRANCH:-main}") || exit 0
     update_ct "$UCT"
@@ -164,14 +165,14 @@ pct create "$CTID" "$TEMPLATE_STORAGE:vztmpl/$TEMPLATE" \
   --hostname "$CT_HOSTNAME" --cores "$CORES" --memory "$RAM" --swap 512 \
   --rootfs "$STORAGE:$DISK" --net0 "$NET" \
   --unprivileged 1 --features nesting=1 --onboot 1 --ostype debian \
-  --tags kobling --description "Kobling – LaTeX-editor. Oppdater: kobling-update" >/dev/null
+  --tags kobling --description "Skjold Skriv – LaTeX-editor. Oppdater: kobling-update" >/dev/null
 pct start "$CTID"
 for _ in $(seq 1 60); do pct exec "$CTID" -- getent hosts deb.debian.org >/dev/null 2>&1 && break; sleep 2; done
 pct exec "$CTID" -- getent hosts deb.debian.org >/dev/null 2>&1 || fail "containeren fikk ikke nett. Sjekk bro, IP og gateway."
 ok "kjører"
 
 # ---------- installasjon ----------
-step "Installerer Kobling i containeren (5–10 minutter)"
+step "Installerer Skjold Skriv i containeren (5–10 minutter)"
 TMP="$(mktemp)"; trap 'rm -f "$TMP"' EXIT
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true)"
 if [ -n "$HERE" ] && [ -f "$HERE/kobling-install.sh" ]; then cp "$HERE/kobling-install.sh" "$TMP"
@@ -183,7 +184,7 @@ pct exec "$CTID" -- env KOBLING_BRANCH="${KOBLING_BRANCH:-main}" KOBLING_PORT="$
 pct exec "$CTID" -- rm -f /root/kobling-install.sh
 
 ADDR="$(pct exec "$CTID" -- hostname -I 2>/dev/null | awk '{print $1}')"
-printf "\n${G}${B}✓ Kobling kjører på http://%s:%s${N}\n" "${ADDR:-<ip>}" "$KOBLING_PORT"
+printf "\n${G}${B}✓ Skjold Skriv kjører på http://%s:%s${N}\n" "${ADDR:-<ip>}" "$KOBLING_PORT"
 [ -z "$KOBLING_ADMIN_EMAIL" ] && echo "  Åpne adressen og opprett administratoren."
 echo "  Innstillinger:  pct exec $CTID -- nano /etc/kobling/kobling.env  (deretter: systemctl restart kobling)"
 echo "  Oppdatering:    kjør helper-skriptet igjen og velg «Oppdater», eller: pct exec $CTID -- kobling-update"

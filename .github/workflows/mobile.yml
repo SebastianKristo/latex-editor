@@ -57,14 +57,14 @@ jobs:
           KOBLING_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           ./gradlew --no-daemon assembleRelease -PkoblingVersion="$V"
-          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/Kobling_${V}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/SkjoldSkriv_${V}.apk"
       - uses: actions/upload-artifact@v4
-        with: { name: android, path: 'Kobling_*.apk' }
+        with: { name: android, path: 'SkjoldSkriv_*.apk' }
       - if: env.TAG != ''
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
-          files: Kobling_*.apk
+          files: SkjoldSkriv_*.apk
 
   ios:
     runs-on: macos-15
@@ -89,11 +89,11 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           cp -R "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/App.app" "$RUNNER_TEMP/ipa/Payload/"
-          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/Kobling_${V}.ipa" Payload)
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/SkjoldSkriv_${V}.ipa" Payload)
       - uses: actions/upload-artifact@v4
-        with: { name: ios, path: 'Kobling_*.ipa' }
+        with: { name: ios, path: 'SkjoldSkriv_*.ipa' }
       - if: env.TAG != ''
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
-          files: Kobling_*.ipa
+          files: SkjoldSkriv_*.ipa

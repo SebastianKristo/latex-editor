@@ -231,7 +231,7 @@ export default class Component extends DCLogic {
             maxPages: 5,
             engine: 'pdfLaTeX',
             auto: true,
-            server: 'https://kobling.app',
+            server: 'https://skriv.skjold.app',
             sync: true
           },
     setTab: 'mal',
@@ -475,7 +475,7 @@ export default class Component extends DCLogic {
     }
     this._remote = false;
     if (this._server) this._server.update(ps);
-    const title = this.curDoc().title + ' – Kobling';
+    const title = this.curDoc().title + ' – Skjold Skriv';
     if (document.title !== title) document.title = title;
     if (this.state.codeEdit && ps.active !== this.state.active && this.state.codeEdit.bid !== this.state.active)
       this.setState({ codeEdit: null });
@@ -1404,7 +1404,7 @@ export default class Component extends DCLogic {
       node = ok ? this.smbNode(cwd) : null,
       host = bk.host.trim();
     const sv = p => this.sb(p),
-      ACCX = 'oklch(0.55 0.17 255)',
+      ACCX = 'var(--acc,#d9a441)',
       GR = 'var(--acc-g,#138a36)';
     const FOLDER = 'M2.5 5.5v8.25h13V6.75H8.5L7 5.25H2.5z',
       SHARE = 'M3 4.5h12v4H3zM3 9.5h12v4H3zM5.5 6.5h.01M5.5 11.5h.01';
@@ -1464,8 +1464,10 @@ export default class Component extends DCLogic {
       status: ok ? 'Tilkoblet ' + c.host + ' · SMB ' + bk.ver : '',
       statusColor: 'var(--acc-g-ink,#0f6e2b)',
       s1Bg: ok ? GR : ACCX,
+      s1Fg: ok ? '#fff' : 'var(--acc-on,#0b0b0c)',
       s1Mark: ok ? '✓' : '1',
       s2Bg: ok ? ACCX : 'var(--kbdb7ae,#bdb7ae)',
+      s2Fg: ok ? 'var(--acc-on,#0b0b0c)' : '#fff',
       s2Opacity: ok ? 1 : 0.55,
       connected: ok,
       notConnected: !ok,
@@ -1511,7 +1513,7 @@ export default class Component extends DCLogic {
         url: d.tls ? 'https://' + d.domain + '.duckdns.org' : 'http://' + d.domain + '.duckdns.org:' + dep.port,
         ext: true
       };
-    const sv = (this.state.settings.server || 'https://kobling.app').trim();
+    const sv = (this.state.settings.server || 'https://skriv.skjold.app').trim();
     return { url: /^https?:\/\//.test(sv) ? sv.replace(/\/$/, '') : 'https://' + sv, ext: false };
   }
   up(p) {
@@ -1765,7 +1767,7 @@ export default class Component extends DCLogic {
           () => this.openRestore(k)
         );
       } catch (err) {
-        this.toast('Filen er ikke en gyldig Kobling-backup');
+        this.toast('Filen er ikke en gyldig backup fra Skjold Skriv');
       }
     };
     rd.readAsText(f);
@@ -2562,7 +2564,7 @@ export default class Component extends DCLogic {
     v.showDocCrumb = s.view !== 'projects';
     v.crumbRoot = doc.folder.split(' · ')[0] + ' / ' + (doc.folder.split(' · ')[1] || '');
     v.url =
-      'kobling.app/' +
+      'skriv.skjold.app/' +
       (s.view === 'projects'
         ? 'prosjekter'
         : s.view === 'settings'
@@ -2583,7 +2585,7 @@ export default class Component extends DCLogic {
       v.meEmail = me.email;
       v.meTitle = me.name + ' · Innstillinger';
       v.profileOpen = !!s.profileOpen;
-      v.meRing = s.profileOpen ? '0 0 0 3px var(--koklch086006250,oklch(0.86 0.06 250))' : 'none';
+      v.meRing = s.profileOpen ? '0 0 0 3px var(--acc-line,#e8cf94)' : 'none';
       v.toggleProfile = () => this.setState(x => ({ profileOpen: !x.profileOpen }));
       v.closeProfile = () => this.setState({ profileOpen: false });
       const dk = v.themeAttr === 'dark';
@@ -2680,8 +2682,8 @@ export default class Component extends DCLogic {
     ].map(([l, k]) => ({
       label: l,
       onClick: () => this.setState({ mode: k }),
-      bg: s.mode === k ? 'var(--acc-g,#138a36)' : 'transparent',
-      color: s.mode === k ? '#fff' : 'var(--k6b6862,#6b6862)',
+      bg: s.mode === k ? 'var(--acc,#d9a441)' : 'transparent',
+      color: s.mode === k ? 'var(--acc-on,#0b0b0c)' : 'var(--k6b6862,#6b6862)',
       shadow: 'none'
     }));
     v.showVisual = s.mode !== 'code';
@@ -2701,7 +2703,7 @@ export default class Component extends DCLogic {
         const set = p => this.setState(x => ({ restore: { ...x.restore, ...p } })),
           n = k.docs.filter(d => r.sel[d.id]).length,
           all = n === k.docs.length,
-          on = 'oklch(0.55 0.17 255)';
+          on = 'var(--acc,#d9a441)';
         v.rs = {
           name: k.name,
           meta:
@@ -2972,7 +2974,7 @@ export default class Component extends DCLogic {
         vm.canSpan = S.cols === 2;
         vm.spanLabel = b.span ? '✓ Over begge spalter' : 'Over begge spalter';
         vm.spanBg = b.span ? ACCL : 'var(--kf3f1ed,#f3f1ed)';
-        vm.spanColor = b.span ? 'var(--koklch042015250,oklch(0.42 0.15 250))' : 'var(--k3d3a36,#3d3a36)';
+        vm.spanColor = b.span ? 'var(--acc-ink,#8a6212)' : 'var(--k3d3a36,#3d3a36)';
         vm.onSpan = e => {
           e.stopPropagation();
           this.updBlock(b.id, { span: !b.span }, b.span ? 'Figur i én spalte' : 'Figur over begge spalter');
@@ -3195,7 +3197,7 @@ export default class Component extends DCLogic {
       sep: !!x.sep,
       bg: x.accent ? ACCL : 'var(--kfff,#fff)',
       border: x.accent ? ACCB : 'var(--ke2dfd9,#e2dfd9)',
-      color: x.accent ? 'var(--koklch042015250,oklch(0.42 0.15 250))' : 'var(--k2f2d2a,#2f2d2a)',
+      color: x.accent ? 'var(--acc-ink,#8a6212)' : 'var(--k2f2d2a,#2f2d2a)',
       fw: x.accent ? 600 : 500
     }));
     v.refMenuOpen = s.refMenu;
@@ -3309,10 +3311,10 @@ export default class Component extends DCLogic {
       .map(b => ({
         label: b.type === 'abstract' ? 'Sammendrag' : `${nb.num[b.id]} ${b.text || 'Uten tittel'}`,
         pad: b.type === 'h2' ? 24 : 8,
-        bg: s.active === b.id ? 'var(--acc-g-tint,#e2f3e7)' : 'transparent',
+        bg: s.active === b.id ? 'var(--acc-tint,#fbf3e0)' : 'transparent',
         color:
           s.active === b.id
-            ? 'var(--acc-g-ink,#0f6e2b)'
+            ? 'var(--acc-ink,#8a6212)'
             : b.type === 'h2'
               ? 'var(--k7a766f,#7a766f)'
               : 'var(--k4a4742,#4a4742)',
@@ -3411,7 +3413,7 @@ export default class Component extends DCLogic {
     v.sideOutline = s.sideDrop ? '2px dashed ' + ACC : 'none';
     v.sideBg = s.sideDrop ? ACCL : 'transparent';
     v.sideDash = s.sideDrop ? ACC : 'var(--kcfcac2,#cfcac2)';
-    v.sideHintColor = s.sideDrop ? 'var(--koklch042015250,oklch(0.42 0.15 250))' : 'var(--k8d8982,#8d8982)';
+    v.sideHintColor = s.sideDrop ? 'var(--acc-ink,#8a6212)' : 'var(--k8d8982,#8d8982)';
     v.sideHint = s.sideDrop ? 'Slipp for å laste opp til bilder/' : 'Slipp bilder her, eller klikk for å laste opp';
     v.sideDragOver = this.sideDragOver;
     v.sideDragLeave = this.sideDragLeave;
@@ -3964,7 +3966,7 @@ export default class Component extends DCLogic {
       const CC = {
         Stavefeil: ['oklch(0.94 0.04 25)', '#8f1d17'],
         'Dobbelt ord': ['oklch(0.94 0.05 85)', '#5a4210'],
-        Enhet: ['oklch(0.94 0.03 250)', '#24457a']
+        Enhet: ['var(--acc-tint2,#f6e6bf)', '#24457a']
       };
       v.ck = {
         head: list.length ? list.length + ' funn i dokumentet' : 'Alt ser bra ut',
@@ -4125,8 +4127,8 @@ export default class Component extends DCLogic {
       v.netText = n.syncing
         ? 'Synkroniserer …'
         : 'Frakoblet' + (n.queue ? ' · ' + n.queue + (n.queue === 1 ? ' endring' : ' endringer') + ' venter' : '');
-      v.netColor = n.syncing ? 'oklch(0.45 0.15 250)' : '#6b4a1a';
-      v.netBg = n.syncing ? 'oklch(0.95 0.03 250)' : 'oklch(0.95 0.04 80)';
+      v.netColor = n.syncing ? 'var(--acc-ink,#8a6212)' : '#6b4a1a';
+      v.netBg = n.syncing ? 'var(--acc-tint,#fbf3e0)' : 'oklch(0.95 0.04 80)';
       v.netTitle = n.sim
         ? 'Simulert frakobling. Klikk for å koble til igjen.'
         : 'Ingen nettforbindelse. Alt lagres lokalt og kompileres på maskinen.';
@@ -4361,7 +4363,7 @@ export default class Component extends DCLogic {
         host = pb.url.replace(/^https?:\/\//, '').replace(/:\d+$/, '');
       v.mp = {
         btn: mp.kind === 'invite' ? 'Godta invitasjon' : 'Åpne dokumentet',
-        from: smtpFrom(s.smtp) || 'Kobling <noreply@' + host + '>',
+        from: smtpFrom(s.smtp) || 'Skjold Skriv <noreply@' + host + '>',
         to: mp.to,
         subject: mp.subject,
         isInvite: mp.kind === 'invite',
@@ -4640,7 +4642,7 @@ export default class Component extends DCLogic {
         label,
         onClick: disabled ? undefined : fn,
         bg: primary ? ACC : 'var(--kfff,#fff)',
-        color: primary ? 'var(--kfff,#fff)' : 'var(--k1f1e1c,#1f1e1c)',
+        color: primary ? 'var(--acc-on,#0b0b0c)' : 'var(--k1f1e1c,#1f1e1c)',
         border: primary ? ACC : 'var(--kd6d2cb,#d6d2cb)',
         opacity: disabled ? 0.45 : 1,
         cursor: disabled ? 'default' : 'pointer'
@@ -4782,7 +4784,7 @@ export default class Component extends DCLogic {
           isInfo: true,
           label: 'Rolle',
           value: isAdmin ? 'Administrator' : 'Bruker',
-          color: isAdmin ? ACC : 'var(--k8d8982,#8d8982)'
+          color: isAdmin ? 'var(--acc-ink,#8a6212)' : 'var(--k8d8982,#8d8982)'
         },
         {
           isInfo: true,
@@ -5001,14 +5003,14 @@ export default class Component extends DCLogic {
             ME.email +
             '. Adresser på @proton.me kan ikke brukes her.',
           'Logg inn på proton.me og gå til Innstillinger › Alle innstillinger › IMAP/SMTP › SMTP-tokens.',
-          'Trykk «Generer token». Kall det «Kobling» og velg adressen invitasjonene skal sendes fra.',
+          'Trykk «Generer token». Kall det «Skjold Skriv» og velg adressen invitasjonene skal sendes fra.',
           'Skriv inn Proton-passordet ditt. Kopier SMTP-brukernavnet og tokenet med en gang. Proton viser tokenet bare én gang.',
           'Lim dem inn under, og trykk «Send test-e-post».',
           'Sjekk at SPF, DKIM og DMARC er grønne under Innstillinger › Domenenavn i Proton. Ellers kan invitasjonene havne i søppelpost.'
         ],
         bridge: [
           'Bruk dette hvis du bare har en @proton.me-adresse. Proton Mail Bridge krever betalt abonnement.',
-          'Installer Proton Mail Bridge på maskinen som kjører Kobling-serveren, og logg inn.',
+          'Installer Proton Mail Bridge på maskinen som kjører Skjold Skriv-serveren, og logg inn.',
           'Åpne «Mailbox details» i Bridge og kopier brukernavn og passord. Det er ikke Proton-passordet ditt.',
           'Bridge må stå på hele tiden, ellers sendes ingen e-post.'
         ]
@@ -5359,7 +5361,7 @@ export default class Component extends DCLogic {
       const ver = (s.updUi.found && s.updUi.found.ver) || 'latest';
       const sh =
         dep.target === 'proxmox'
-          ? '#!/usr/bin/env bash\n# Kjør på Proxmox-noden (Kobling er installert direkte i containeren)\npct exec ' +
+          ? '#!/usr/bin/env bash\n# Kjør på Proxmox-noden (Skjold Skriv er installert direkte i containeren)\npct exec ' +
             dep.ctid +
             ' -- kobling-update'
           : dep.target === 'unraid'
@@ -5730,9 +5732,9 @@ export default class Component extends DCLogic {
       ].map(mk);
       v.fileAllProjects = () => this.setState({ fileMenu: false, view: 'projects', circ: null });
       v.fileBtnBg = s.fileMenu ? 'var(--kfff,#fff)' : 'var(--kfbfaf8,#fbfaf8)';
-      v.fileBtnBorder = s.fileMenu ? 'oklch(0.55 0.15 250)' : 'var(--ke2dfd9,#e2dfd9)';
+      v.fileBtnBorder = s.fileMenu ? 'var(--acc,#d9a441)' : 'var(--ke2dfd9,#e2dfd9)';
       v.fileBtnRing = s.fileMenu
-        ? '0 0 0 3px var(--koklch086006250,oklch(0.86 0.06 250))'
+        ? '0 0 0 3px var(--acc-line,#e8cf94)'
         : '0 1px 2px rgba(0,0,0,.06)';
       v.fileChevron = s.fileMenu ? 'rotate(180deg)' : 'none';
     }
@@ -5744,7 +5746,7 @@ export default class Component extends DCLogic {
         title: x.title,
         meta: x.folder + (x.id === s.cur ? ' · åpen nå' : ''),
         fw: x.id === s.cur ? 600 : 400,
-        border: x.id === s.cur ? 'oklch(0.55 0.15 250)' : 'var(--ke2dfd9,#e2dfd9)',
+        border: x.id === s.cur ? 'var(--acc,#d9a441)' : 'var(--ke2dfd9,#e2dfd9)',
         onClick: () => this.openDoc(x.id)
       }));
     v.hasRecent = v.recentItems.length > 0;
@@ -5821,7 +5823,7 @@ export default class Component extends DCLogic {
     if (!k)
       return React.createElement(
         'span',
-        { style: { fontFamily: 'Geist Mono, monospace', fontSize: '0.75em', color: 'var(--k6b6862,#6b6862)' } },
+        { style: { fontFamily: 'IBM Plex Mono, monospace', fontSize: '0.75em', color: 'var(--k6b6862,#6b6862)' } },
         src
       );
     let html;

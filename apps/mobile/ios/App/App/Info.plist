@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>nb</string>
 	<key>CFBundleDisplayName</key>
-        <string>Kobling</string>
+        <string>Skjold Skriv</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -25,11 +25,11 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Kobling bruker kameraet til å ta bilder av koblingsbrett, tavla og oscilloskop som figurer i rapporten.</string>
+	<string>Skjold Skriv bruker kameraet til å ta bilder av koblingsbrett, tavla og oscilloskop som figurer i rapporten.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Kobling henter bilder fra biblioteket når du setter inn en figur.</string>
+	<string>Skjold Skriv henter bilder fra biblioteket når du setter inn en figur.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Kobling kan lagre bilder du tar i biblioteket.</string>
+	<string>Skjold Skriv kan lagre bilder du tar i biblioteket.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>

@@ -1,16 +1,18 @@
-# Kobling server – distribusjon
+# Skjold Skriv-server – distribusjon
+
+Skjold Skriv het tidligere Kobling. Filnavn, image, container, tjeneste, stier og miljøvariabler (`KOBLING_*`) heter fortsatt «kobling», slik at installasjoner som finnes fra før, kan oppdateres uten endringer.
 
 Filene her er generert fra `generators.js` med standardverdier. Appen (Innstillinger › Installer server) lager tilpassede versjoner med dine DuckDNS- og SMB-innstillinger.
 
 ## Proxmox VE 8/9 – helper-skript (anbefalt)
-Oppretter en Debian 13-LXC og installerer Kobling direkte (TeX Live, Node.js 22, systemd-tjeneste), uten Docker. Kjør i Shell på Proxmox-noden:
+Oppretter en Debian 13-LXC og installerer Skjold Skriv direkte (TeX Live, Node.js 22, systemd-tjeneste), uten Docker. Kjør i Shell på Proxmox-noden:
 
     bash -c "$(curl -fsSL https://raw.githubusercontent.com/SebastianKristo/latex-editor/main/deploy/proxmox/kobling.sh)"
 
 Velg *Standard* eller *Avansert* (CT-ID, ressurser, lagring, bro/VLAN, statisk IP, port og administrator). Uten spørsmål: `KOBLING_DEFAULTS=1 CTID=130 RAM=4096 bash -c "…"`.
 
 - Innstillinger: `/etc/kobling/kobling.env` i containeren (samme variabler som under), deretter `systemctl restart kobling`.
-- **Oppdatering:** kjør samme kommando igjen og velg «Oppdater Kobling i CT …». Uten spørsmål: `KOBLING_UPDATE=<CTID> bash -c "…"`, og legg til `KOBLING_BRANCH=v0.3.0` for en bestemt versjon. Direkte i containeren: `pct exec <CTID> -- kobling-update`. Innstillinger og data beholdes. Er Kobling installert før 27. oktober 2026, kjør `pct exec <CTID> -- /usr/local/sbin/kobling-update` den første gangen.
+- **Oppdatering:** kjør samme kommando igjen og velg «Oppdater Skjold Skriv i CT …». Uten spørsmål: `KOBLING_UPDATE=<CTID> bash -c "…"`, og legg til `KOBLING_BRANCH=v0.3.0` for en bestemt versjon. Direkte i containeren: `pct exec <CTID> -- kobling-update`. Innstillinger og data beholdes. Er appen installert før 27. oktober 2026, kjør `pct exec <CTID> -- /usr/local/sbin/kobling-update` den første gangen.
 - Hele veiledningen står i README i roten, under «Installer på Proxmox VE».
 - Data: `/var/lib/kobling`. Logg: `journalctl -u kobling -f`.
 

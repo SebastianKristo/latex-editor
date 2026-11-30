@@ -18,6 +18,7 @@ import { createSync, HIST, baseId } from './ysync.js';
 import { startTls } from './tls.js';
 import { createUpdater, currentVersion } from './update.js';
 import { createCloud, createTunnel } from './cloud.js';
+import { lagAppvelger } from './appvelger.js';
 import { createSkjoldAuth } from './skjold-auth.js';
 
 const WEEK = 7 * 864e5;
@@ -144,6 +145,9 @@ export async function buildApp(cfg, { compile = compileTex, figures = renderFigu
     setCookie(reply, '', 0);
     return { ok: true };
   });
+  // Appvelgeren («Skjold-tjenestene»): lenker rett til de andre tjenestene på kontoen (appvelger.js).
+  const appvelger = lagAppvelger({ her: 'skriv', kobling: () => cloud.kobling(), fetch: cloudOpts.fetchImpl || fetchImpl });
+  app.get('/api/apps', { preHandler: authed }, async () => appvelger.liste());
   app.get('/api/me', { preHandler: authed }, async req => ({ user: req.user, access: { histOthers: histVisible(req.user) } }));
   app.put('/api/me', { preHandler: authed }, async (req, reply) => {
     const { name, password, current, avatar } = req.body || {};

@@ -288,6 +288,8 @@ export function createCloud({ db, getSetting, setSetting, cfg, fetchImpl = fetch
   const self = {
     linkUrl,
     connected,
+    // Koblingen for appvelgeren (naboene på samme konto). Brukes bare på serveren; sendes aldri til nettleseren.
+    kobling: () => { const c = saved(); return connected() ? { url: issuer(), server_id: c.serverId, server_secret: c.serverSecret } : null },
     issuer,
     redirectBases,
     // OIDC-klienten fra koblingssvaret. Uten client_id finnes ingen «Logg inn med Skjold».

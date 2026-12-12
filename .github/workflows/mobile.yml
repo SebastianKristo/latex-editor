@@ -1,4 +1,5 @@
 name: Mobil
+# Skjold Skriv er flyttet til SebastianKristo/skjold (mappen skriv/). Her kjører arbeidsflyten bare når du starter den selv.
 # Bygger mobilappen (apps/mobile, Capacitor rundt web-appen): Android .apk og iOS .ipa.
 # Ved push bygges begge som artefakter; med en tagg (fra Desktop-workflowen eller manuelt)
 # legges filene i GitHub Release for taggen.
@@ -8,8 +9,6 @@ name: Mobil
 # en ny versjon må da installeres etter at den gamle er fjernet).
 # iOS-filen er usignert: signer den med egen Apple-ID (AltStore, Sideloadly) for å installere.
 on:
-  push:
-    paths: ['apps/mobile/**', '.github/workflows/mobile.yml']
   workflow_dispatch:
     inputs:
       tag:

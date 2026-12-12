@@ -1,5 +1,16 @@
 # Skjold Skriv
 
+> **Flyttet til skjold.** Skjold Skriv utvikles nå i [SebastianKristo/skjold](https://github.com/SebastianKristo/skjold), i
+> mappen [`skriv/`](https://github.com/SebastianKristo/skjold/tree/main/skriv). Dette repoet endres ikke lenger, og de
+> automatiske byggene er slått av. Nye bygg:
+>
+> - Docker: `ghcr.io/sebastiankristo/skjold/skriv:latest`
+> - Android: utgivelsen `skriv-android-latest` i skjold
+> - Mac: utgivelsen `skriv-mac-latest` i skjold (`SkjoldSkriv.dmg`)
+> - iPhone og iPad: TestFlight
+>
+> Historikken og de gamle utgivelsene blir liggende her.
+
 *Del av Skjold Lab-familien. Het tidligere Kobling.*
 
 LaTeX-editor for tekniske rapporter i elektrofag (ELI1300-malen): visuell blokkeditor med ekte PDF ved siden av, kretsskjema-editor som skriver CircuiTikZ, enhetsvelger for `\qty{}{}`, sanntidssamarbeid, kommentarer, versjonshistorikk, deling på e-post og en selvhostet server med Skjold-adresse via Skjold Cloud (eller DuckDNS), HTTPS og backup til SMB.

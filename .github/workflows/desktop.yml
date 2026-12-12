@@ -1,10 +1,9 @@
 name: Desktop
+# Skjold Skriv er flyttet til SebastianKristo/skjold (mappen skriv/). Her kjører arbeidsflyten bare når du starter den selv.
 # Bygger Skjold Skriv (tidligere Kobling) for macOS (.dmg, universal: Apple Silicon + Intel) og Windows (.msi)
 # og legger filene i en GitHub Release for taggen. Start med:  git tag v0.1.0 && git push origin v0.1.0
 # Når desktop-byggene er ferdige, bygges mobilappen (mobile.yml) og legges i samme release.
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
     inputs:
       tag:
